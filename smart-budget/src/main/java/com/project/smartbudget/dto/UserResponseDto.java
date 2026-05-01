@@ -1,7 +1,8 @@
 package com.project.smartbudget.dto;
 
+import com.project.smartbudget.entities.Account;
 import com.project.smartbudget.entities.Role;
-import com.sun.jdi.PrimitiveValue;
+import java.util.List;
 
 public class UserResponseDto {
 
@@ -11,6 +12,16 @@ public class UserResponseDto {
     private String email;
     private String password;
     private Role role;
+
+    private List<AccountResponseDto> accounts;
+
+    public List<AccountResponseDto> getAccounts() {
+        return accounts;
+    }
+
+    public void setAccounts(List<AccountResponseDto> accounts) {
+        this.accounts = accounts;
+    }
 
     public Role getRole() {
         return role;

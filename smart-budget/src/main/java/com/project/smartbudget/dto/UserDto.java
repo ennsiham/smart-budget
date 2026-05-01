@@ -1,8 +1,11 @@
 package com.project.smartbudget.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.project.smartbudget.entities.Account;
 import com.project.smartbudget.entities.Role;
 import jakarta.persistence.Column;
+
+import java.util.List;
 
 public class UserDto {
 
@@ -14,6 +17,8 @@ public class UserDto {
     private String password;
     @JsonProperty("role")
     private Role role;
+
+    private List<Account> accounts;
 
     public Long getId() {
         return id;
@@ -53,5 +58,13 @@ public class UserDto {
 
     public void setRole(Role role) {
         this.role = role;
+    }
+
+    public List<Account> getAccounts() {
+        return accounts;
+    }
+
+    public void setAccounts(List<Account> accounts) {
+        this.accounts = accounts;
     }
 }

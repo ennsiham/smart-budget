@@ -2,6 +2,7 @@ package com.project.smartbudget.controller;
 
 
 import com.project.smartbudget.dto.AccountDto;
+import com.project.smartbudget.dto.AccountResponseDto;
 import com.project.smartbudget.dto.UserDto;
 import com.project.smartbudget.dto.UserResponseDto;
 import com.project.smartbudget.entities.Account;
@@ -71,7 +72,7 @@ public class UserController {
     }
 
     @GetMapping("/my-accounts")
-    public List<AccountDto> getMyExpenses() {
-        return accountService.getMyAccounts();
+    public List<AccountResponseDto> getMyAccounts() {
+        return accountService.getAccountsForCurrentUser();
     }
 }

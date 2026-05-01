@@ -30,7 +30,7 @@ public class User implements UserDetails {
     private String password;
 
     @JsonIgnore
-    @OneToMany(mappedBy = "user")
+    @OneToMany(mappedBy = "user", fetch = FetchType.EAGER)
     private List<Account> accounts;
 
     @Enumerated(EnumType.STRING)

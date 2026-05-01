@@ -154,31 +154,62 @@ public class AccountService {
         return accounts.map(accountMapper::toDto);
     }
 
-    public List<AccountDto> getMyAccounts() {
-
-        String email = SecurityContextHolder
-                .getContext()
-                .getAuthentication()
-                .getName();
-
-        return accountRepository.findByUserEmail(email);
-    }
 
     public void deleteAccount(Long id) {
 
+        String role = SecurityContextHolder
+                .getContext()
+                .getAuthentication()
+                .getAuthorities()
+                .iterator()
+                .next()
+                .getAuthority();
+        String email = SecurityContextHolder
+                .getContext()
+                .getAuthentication()
+                .getName();
+        if (role.equals("ROLE_ADMIN")) {
+            accountRepository.deleteById(id);
+        }
+        else {
+            Account account = accountRepository
+                    .findByIdAccountAndUserEmail(id, email)
+                    .orElseThrow(() -> new RuntimeException("Not found or not yours"));
+
+            accountRepository.delete(account);
+        }
+
+    }
+
+    public List<AccountResponseDto> getAccountsForCurrentUser() {
+
+        String role = SecurityContextHolder
+                .getContext()
+                .getAuthentication()
+                .getAuthorities()
+                .iterator()
+                .next()
+                .getAuthority();
+
         String email = SecurityContextHolder
                 .getContext()
                 .getAuthentication()
                 .getName();
 
-        Account account = accountRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("account not found"));
+        List<Account> accounts;
 
-        if (!account.getUser().getEmail().equals(email)) {
-            throw new RuntimeException("Access denied");
+        // 👑 ADMIN voit tout
+        if (role.equals("ROLE_ADMIN")) {
+            accounts = accountRepository.findAll();
+        } else {
+            // 👤 USER voit seulement ses comptes
+            accounts = accountRepository.findByUserEmail(email);
         }
 
-       accountRepository.delete(account);
+        return accounts.stream()
+                .map(accountMapper::toDto)
+                .toList();
     }
+
 
 }

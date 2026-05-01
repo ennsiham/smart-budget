@@ -11,6 +11,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 
 @RestController
 @RequestMapping("/api/accounts")
@@ -25,18 +27,16 @@ public class AccountController {
        return accountService.createAccount(account);
     }
 
+//    @GetMapping
+//    public Page<AccountResponseDto> getAccounts(Pageable pageable){
+//        return accountService.getAllAccounts(pageable);
+//    }
+
     @GetMapping
-    public Page<AccountResponseDto> getAccounts(Pageable pageable){
-        return accountService.getAllAccounts(pageable);
+    public List<AccountResponseDto> getAccounts(){
+        return accountService.getAccountsForCurrentUser();
     }
 
-//    @GetMapping
-//    public PageResponse<AccountResponseDto> getAccounts(
-//            @RequestParam int page,
-//            @RequestParam int size
-//    ) {
-//        return accountService.getAccounts(page, size);
-//    }
 
     @GetMapping("/search")
     public Page<AccountResponseDto> searchAccounts(

@@ -16,7 +16,7 @@ public class Account {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id_account;
+    private Long idAccount;
 
     private String title;
     @Enumerated(EnumType.STRING)
@@ -26,17 +26,18 @@ public class Account {
     private Double balance;
 
     @ManyToOne
+    @JoinColumn(name = "user_id")
     private User user;
 
     @OneToMany
     private List<Transaction> transactions;
 
     public Long getId_account() {
-        return id_account;
+        return idAccount;
     }
 
     public void setId_account(Long id_account) {
-        this.id_account = id_account;
+        this.idAccount = id_account;
     }
 
     public String getTitle() {
